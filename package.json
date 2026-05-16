@@ -1,0 +1,15 @@
+{
+  "name": "scp-collector",
+  "version": "1.0.0",
+  "description": "Hub for collecting and organizing SCP data",
+  "license": "ISC",
+  "author": "Kyle Rodgers",
+  "type": "commonjs",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@mendable/firecrawl-js": "^4.12.0"
+  }
+}
