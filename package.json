@@ -7,7 +7,7 @@
     "start": "node --env-file=.env --import tsx/esm src/index.ts",
     "dev": "node --env-file=.env --watch --import tsx/esm src/index.ts",
     "build": "tsc",
-    "start:compiled": "node --env-file=.env dist/index.js",
+    "start:compiled": "node --env-file=.env dist/index.ts",
     "scrape:article": "node --env-file=.env --import tsx/esm src/scrapers/articleScraper.ts",
     "scrape:index": "node --env-file=.env --import tsx/esm src/scrapers/indexScraper.ts",
     "db:types": "supabase gen types typescript --project-id jibsdfwhsfuzaqtynnae  --schema public > ./types/database.d.ts",

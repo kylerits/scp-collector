@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import type { AnyNode } from "domhandler";
-import type { ScpArticle } from "../types/scp.js";
+import type { ScpArticle } from "../types/scp.d.ts";
 
 type Series = "I" | "II" | "III" | "IV" | "V" | "VI" | "VII" | "VIII+";
 

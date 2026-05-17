@@ -1,6 +1,6 @@
-import { discoverArticleUrls } from "./scrapers/index.ts";
-import { scrapeArticles } from "./scrapers/articles.ts";
-import { logger } from "./utils/logger.ts";
+import { discoverArticleUrls } from "./scrapers/index";
+import { scrapeArticles } from "./scrapers/articles";
+import { logger } from "./utils/logger";
 
 const maxSeries = process.env["MAX_SERIES"]
 	? Number(process.env["MAX_SERIES"])

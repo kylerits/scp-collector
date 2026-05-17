@@ -1,8 +1,8 @@
 import pLimit from "p-limit";
-import { fetchPage, scpUrl } from "../utils/http.ts";
-import { parseArticle } from "../parsers/article.ts";
-import { upsertArticle, syncTags, getExistingIds } from "../db/client.ts";
-import { logger } from "../utils/logger.ts";
+import { fetchPage, scpUrl } from "../utils/http";
+import { parseArticle } from "../parsers/article";
+import { upsertArticle, syncTags, getExistingIds } from "../db/client";
+import { logger } from "../utils/logger";
 import type {
 	ScrapeResult,
 	ScrapeOptions,

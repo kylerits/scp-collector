@@ -1,7 +1,7 @@
-import { fetchPage, scpUrl } from "../utils/http.js";
-import { parseIndexPage } from "../parsers/article.ts";
-import { logger } from "../utils/logger.js";
-import type { DiscoverOptions } from "../types/scp.js";
+import { fetchPage, scpUrl } from "../utils/http";
+import { parseIndexPage } from "../parsers/article";
+import { logger } from "../utils/logger";
+import type { DiscoverOptions } from "../types/scp.d.ts";
 
 const SERIES_PATHS: readonly string[] = [
 	"/scp-series",
