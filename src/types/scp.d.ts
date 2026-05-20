@@ -50,7 +50,9 @@ export interface ScrapeStats {
 }
 
 export interface DiscoverOptions {
-	maxSeries?: number | undefined;
+	maxSeries?: number | undefined; // limit series pages fetched (fallback mode)
+	maxPages?: number | undefined; // limit sitemap sub-pages fetched (dev/testing)
+	forceFallback?: boolean | undefined; // skip sitemap, use series pages directly
 }
 
 export interface FetchOptions {

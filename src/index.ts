@@ -5,13 +5,21 @@ import { logger } from "./utils/logger";
 const maxSeries = process.env["MAX_SERIES"]
 	? Number(process.env["MAX_SERIES"])
 	: undefined;
+const maxPages = process.env["MAX_PAGES"]
+	? Number(process.env["MAX_PAGES"])
+	: undefined;
+const forceFallback = process.env["FORCE_FALLBACK"] === "true";
 
-logger.info("SCP scraper starting", { maxSeries: maxSeries ?? "all" });
+logger.info("SCP scraper starting", {
+	discovery: forceFallback ? "series-pages" : "sitemap",
+	maxPages: maxPages ?? "all",
+	maxSeries: maxSeries ?? "all",
+});
 
-const paths = await discoverArticleUrls({ maxSeries });
+const paths = await discoverArticleUrls({ maxSeries, maxPages, forceFallback });
 
 if (paths.length === 0) {
-	logger.error("No article paths found — check index scraper output");
+	logger.error("No article paths found — check discovery output");
 	process.exit(1);
 }
 
