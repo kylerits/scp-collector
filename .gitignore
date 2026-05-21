@@ -1,6 +1,11 @@
-package-lock.json
+node_modules/
+dist/
 
-node_modules
-dist
-
+# env files with real secrets — only commit the .example versions
 .env
+.env.local
+.env.production
+
+# Supabase local dev
+supabase/.branches
+supabase/.temp

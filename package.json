@@ -5,26 +5,37 @@
   "type": "module",
   "scripts": {
     "start": "tsx --env-file=.env src/index.ts",
-    "dev":   "tsx watch --env-file=.env src/index.ts",
-    "scrape:article": "tsx --env-file=.env src/scrapers/articles.ts",
-    "scrape:index":   "tsx --env-file=.env src/scrapers/index.ts",
+    "start:prod": "tsx --env-file=.env.production src/index.ts",
+    "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
-    "start:compiled": "tsx --env-file=.env dist/index.ts",
-    "db:types": "supabase gen types typescript --project-id jibsdfwhsfuzaqtynnae  --schema public > ./src/types/database.d.ts",
-    "db:push": "supabase db push",
-    "typecheck": "tsc --noEmit"
+    "start:compiled": "node --env-file=.env dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "scrape:article": "tsx --env-file=.env src/scrapers/articleScraper.ts",
+    "scrape:index": "tsx --env-file=.env src/scrapers/indexScraper.ts",
+    "sb:start": "supabase start",
+    "sb:stop": "supabase stop",
+    "sb:status": "supabase status",
+    "sb:reset": "supabase db reset",
+    "sb:studio": "open http://127.0.0.1:54323",
+    "db:new": "supabase migration new",
+    "db:push:local": "supabase db push --local",
+    "db:push:prod": "supabase db push",
+    "db:reset": "supabase db reset",
+    "db:diff": "supabase db diff",
+    "db:types:local": "supabase gen types typescript --local --schema public > src/types/database.ts",
+    "db:types:prod": "supabase gen types typescript --project-id $SUPABASE_PROJECT_REF --schema public > src/types/database.ts",
+    "db:types": "npm run db:types:local"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
     "cheerio": "^1.0.0",
-    "p-limit": "^6.1.0",
-    "whatwg-encoding": "^2.0.0"
+    "p-limit": "^6.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "supabase": "^2.98.2",
-    "tsx": "^4.22.0",
-    "typescript": "^5.6.0"
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "supabase": "^1.200.0"
   },
   "engines": {
     "node": ">=21.0.0"

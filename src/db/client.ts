@@ -1,19 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
-import type { Database } from "../types/database.d.ts";
-import type { ScpArticle, ScpTag, ScpArticleTag } from "../types/scp.d.ts";
+import type { Database } from "../types/database.js";
+import type { ScpArticle, ScpTag, ScpArticleTag } from "../types/scp.js";
 
-// Convenience aliases derived from the generated Database type —
-// these stay in sync automatically whenever you re-run db:types.
 type ArticleRow = Database["public"]["Tables"]["scp_articles"]["Row"];
 type ArticleInsert = Database["public"]["Tables"]["scp_articles"]["Insert"];
 type TagInsert = Database["public"]["Tables"]["scp_tags"]["Insert"];
 type TagJoinInsert = Database["public"]["Tables"]["scp_article_tags"]["Insert"];
 
-// ---------------------------------------------------------------------------
-// Client singleton — fully typed via the generated Database type.
-// Regenerate src/types/database.ts whenever the schema changes:
-//   npm run db:types
-// ---------------------------------------------------------------------------
 const supabaseUrl = process.env["SUPABASE_URL"];
 const supabaseRoleKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
 
@@ -28,6 +21,18 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseRoleKey, {
 });
 
 // ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Strip fields that don't exist on the scp_articles table before upserting.
+ * `tags` lives in scp_article_tags and is handled separately by syncTags().
+ */
+function toArticleRow({ tags: _, ...rest }: ScpArticle): ArticleInsert {
+	return rest as ArticleInsert;
+}
+
+// ---------------------------------------------------------------------------
 // Article operations
 // ---------------------------------------------------------------------------
 
@@ -37,7 +42,7 @@ export async function upsertArticle(
 ): Promise<{ error: Error | null }> {
 	const { error } = await supabase
 		.from("scp_articles")
-		.upsert(article as ArticleInsert, { onConflict: "scp_id" });
+		.upsert(toArticleRow(article), { onConflict: "scp_id" });
 
 	return { error: error ? new Error(error.message) : null };
 }
@@ -48,7 +53,7 @@ export async function upsertArticles(
 ): Promise<{ error: Error | null }> {
 	const { error } = await supabase
 		.from("scp_articles")
-		.upsert(articles as ArticleInsert[], { onConflict: "scp_id" });
+		.upsert(articles.map(toArticleRow), { onConflict: "scp_id" });
 
 	return { error: error ? new Error(error.message) : null };
 }
@@ -107,7 +112,4 @@ export async function getExistingIds(): Promise<Set<string>> {
 	);
 }
 
-// ---------------------------------------------------------------------------
-// Re-export the supabase client type so callers can type their own queries
-// ---------------------------------------------------------------------------
 export type { Database, ArticleRow };
